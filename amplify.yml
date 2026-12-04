@@ -1,0 +1,27 @@
+version: 1
+frontend:
+  phases:
+    build:
+      commands:
+        - echo "Pre-built static site in dist/ (regenerate with: node scripts/build-static.mjs)"
+  artifacts:
+    baseDirectory: dist
+    files:
+      - '**/*'
+  customHeaders:
+    - pattern: '**/*'
+      headers:
+        - key: X-Content-Type-Options
+          value: nosniff
+        - key: X-Frame-Options
+          value: DENY
+        - key: Referrer-Policy
+          value: strict-origin-when-cross-origin
+    - pattern: '/images/**'
+      headers:
+        - key: Cache-Control
+          value: public, max-age=604800
+    - pattern: '/fonts/**'
+      headers:
+        - key: Cache-Control
+          value: public, max-age=604800

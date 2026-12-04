@@ -111,6 +111,15 @@
     err_many: ['طلبات كثيرة. حاول لاحقاً.', 'Too many requests. Please try later.'],
     err_net: ['تعذّر الاتصال بالخادم. تحقق من اتصالك وحاول مرة أخرى.', 'We could not reach the server. Please check your connection and try again.'],
     err_enq_net: ['تعذّر الإرسال. حاول مرة أخرى أو راسلنا على واتساب.', 'We could not send that. Please try again, or WhatsApp us.'],
+    wa_order: ['مرحباً ميزان، أودّ طلب {product} ({total}).', 'Hello Mizan, I would like to order the {product} ({total}).'],
+    wa_enq: ['مرحباً ميزان،', 'Hello Mizan,'],
+    wa_name: ['الاسم', 'Name'], wa_phone: ['الجوال', 'Phone'], wa_email: ['البريد', 'Email'],
+    wa_address: ['العنوان', 'Address'], wa_city: ['المدينة', 'City'], wa_pay: ['الدفع', 'Payment'], wa_notes: ['ملاحظات', 'Notes'],
+    done_text_wa: [
+      'بقيت خطوة واحدة: اضغط الزر لإرسال طلبك إلينا على واتساب. سنؤكد معك التوصيل والدفع هناك.',
+      'One step left: press the button to send your order to us on WhatsApp. We will confirm delivery and payment there.',
+    ],
+    enq_wa: ['فتحنا واتساب برسالتك. اضغط إرسال هناك.', 'WhatsApp opened with your message. Press send there.'],
     enq_ok: ['شكراً لك. سنرد عليك في أقرب وقت.', 'Thank you. We will reply as soon as we can.'],
     no_price: [
       'السعر غير متاح حالياً. تواصل معنا عبر واتساب على +973 3300 1200 للطلب.',

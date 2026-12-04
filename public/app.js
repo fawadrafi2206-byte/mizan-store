@@ -4,6 +4,9 @@
   const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const MZ = window.MZ;
+  const CFG = window.MZ_CONFIG || {};
+  const WA_MODE = CFG.orders === 'whatsapp';
+  const waUrl = (text) => `https://wa.me/${CFG.whatsapp || '97333001200'}?text=${encodeURIComponent(text)}`;
   const el = (tag, props = {}, ...kids) => {
     const n = Object.assign(document.createElement(tag), props);
     kids.flat().forEach((k) => n.append(k));
@@ -145,7 +148,7 @@
   const summaryText = () => `${MZ.t('prod_name')} · ${MZ.money(product.price)} · ${MZ.t('summary_free')}`;
   async function loadProducts() {
     try {
-      const r = await fetch('/api/products');
+      const r = await fetch(CFG.productsUrl || '/api/products');
       if (!r.ok) throw new Error();
       product = (await r.json()).products[0] || null;
       if (!product) throw new Error();
@@ -184,6 +187,26 @@
     if (!orderForm.checkValidity()) { orderForm.reportValidity(); return; }
     const body = Object.fromEntries(new FormData(orderForm));
     body.product_id = product.id;
+    if (WA_MODE) {
+      const payEl = $('#o-pay');
+      const lines = [
+        MZ.t('wa_order').replace('{product}', MZ.t('prod_name')).replace('{total}', MZ.money(product.price)),
+        `${MZ.t('wa_name')}: ${body.name}`,
+        `${MZ.t('wa_phone')}: ${body.phone}`,
+        body.email ? `${MZ.t('wa_email')}: ${body.email}` : '',
+        `${MZ.t('wa_address')}: ${body.address}`,
+        `${MZ.t('wa_city')}: ${body.city}`,
+        `${MZ.t('wa_pay')}: ${payEl.options[payEl.selectedIndex].text}`,
+        body.notes ? `${MZ.t('wa_notes')}: ${body.notes}` : '',
+      ].filter(Boolean);
+      const url = waUrl(lines.join('\n'));
+      setStatus(status, '');
+      $('#doneText').textContent = MZ.t('done_text_wa');
+      $('#doneWhatsapp').href = url;
+      orderForm.hidden = true; orderDone.hidden = false; orderDone.focus();
+      window.open(url, '_blank', 'noopener');
+      return;
+    }
     btn.disabled = true; setStatus(status, MZ.t('sending_order'));
     try {
       const { ok, status: code, data } = await postJson('/api/orders', body);
@@ -206,6 +229,14 @@
     e.preventDefault();
     const f = e.currentTarget, status = $('#enqStatus'), btn = $('button[type="submit"]', f);
     if (!f.checkValidity()) { f.reportValidity(); return; }
+    if (WA_MODE) {
+      const d = Object.fromEntries(new FormData(f));
+      const text = [MZ.t('wa_enq'), d.message, `${MZ.t('wa_name')}: ${d.name}`, d.phone ? `${MZ.t('wa_phone')}: ${d.phone}` : '', d.email ? `${MZ.t('wa_email')}: ${d.email}` : ''].filter(Boolean).join('\n');
+      setStatus(status, MZ.t('enq_wa'));
+      window.open(waUrl(text), '_blank', 'noopener');
+      f.reset();
+      return;
+    }
     btn.disabled = true; setStatus(status, MZ.t('sending'));
     try {
       const { ok, status: code, data } = await postJson('/api/enquiries', Object.fromEntries(new FormData(f)));
