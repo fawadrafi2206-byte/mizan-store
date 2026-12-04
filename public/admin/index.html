@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Mizan — Admin</title>
+<link rel="preload" href="/fonts/Propilen-Light.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/InterTight-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/admin/admin.css">
+</head>
+<body>
+<div id="login" class="login" hidden>
+  <form id="loginForm" class="login-card">
+    <h1 class="serif">mizan <em>admin</em></h1>
+    <label for="pw">Password</label>
+    <input id="pw" type="password" autocomplete="current-password" required>
+    <p id="loginError" class="error" role="alert"></p>
+    <button class="btn" type="submit">Sign in</button>
+  </form>
+</div>
+
+<div id="app" hidden>
+  <header class="bar">
+    <span class="serif logo">mizan <em>admin</em></span>
+    <nav class="tabs" role="tablist">
+      <button role="tab" data-tab="orders" aria-selected="true">Orders</button>
+      <button role="tab" data-tab="enquiries" aria-selected="false">Enquiries <span id="enqBadge" class="pill-count" hidden></span></button>
+      <button role="tab" data-tab="products" aria-selected="false">Setups &amp; prices</button>
+    </nav>
+    <div class="bar-right">
+      <a class="link" href="/" target="_blank" rel="noopener">View site ↗</a>
+      <button class="link" id="logout" type="button">Sign out</button>
+    </div>
+  </header>
+
+  <main class="main">
+    <section class="stats" id="stats" aria-label="Summary"></section>
+
+    <section id="tab-orders">
+      <div class="toolbar">
+        <label>Status
+          <select id="statusFilter"><option value="">All</option></select>
+        </label>
+        <a class="btn btn-line" href="/api/admin/orders.csv">Download CSV</a>
+      </div>
+      <div class="table-wrap"><table id="ordersTable"><thead><tr>
+        <th>Order</th><th>Customer</th><th>Delivery</th><th>Setup</th><th>Payment</th><th>Status</th>
+      </tr></thead><tbody></tbody></table></div>
+      <p id="ordersEmpty" class="empty" hidden>No orders yet.</p>
+    </section>
+
+    <section id="tab-enquiries" hidden>
+      <div id="enquiryList" class="cards"></div>
+      <p id="enquiriesEmpty" class="empty" hidden>No enquiries yet.</p>
+    </section>
+
+    <section id="tab-products" hidden>
+      <p class="hint">Changes apply to the website straight away. Prices are in BHD. Hide a setup to stop it being ordered.</p>
+      <div id="productList" class="cards"></div>
+    </section>
+  </main>
+  <p id="toast" class="toast" role="status" aria-live="polite"></p>
+</div>
+<script src="/admin/admin.js" defer></script>
+</body>
+</html>

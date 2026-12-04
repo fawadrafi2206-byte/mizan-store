@@ -1,0 +1,61 @@
+@font-face{font-family:'Propilen';src:url(/fonts/Propilen-Regular.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Inter Tight';src:url(/fonts/InterTight-var.woff2) format('woff2');font-weight:100 900;font-display:swap}
+:root{--blush:#FDF3E6;--paper:#F1E3CE;--ink:#3F352C;--bronze:#76675A;--line:rgba(63,53,44,.16)}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 15px/1.45 'Inter Tight',system-ui,sans-serif}
+.serif{font-family:'Propilen','Inter Tight',Georgia,serif;font-weight:400}
+em{font-style:italic}
+[hidden]{display:none !important}
+h1{margin:0 0 20px;font-size:44px;line-height:1}
+button,input,select,textarea{font:inherit;color:inherit}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:40px;padding:0 20px;border-radius:80px;border:1px solid var(--ink);background:var(--ink);color:var(--blush);cursor:pointer;text-decoration:none;font-weight:500}
+.btn:hover{background:var(--bronze);border-color:var(--bronze)}
+.btn-line{background:transparent;color:var(--ink)} .btn-line:hover{background:var(--ink);color:var(--blush);border-color:var(--ink)}
+.link{background:none;border:0;padding:0;text-decoration:underline;text-underline-offset:4px;cursor:pointer;color:inherit}
+:focus-visible{outline:2px solid var(--bronze);outline-offset:2px}
+
+.login{min-height:100vh;display:grid;place-items:center;padding:24px;background:var(--blush)}
+.login-card{width:100%;max-width:380px;display:flex;flex-direction:column;gap:10px}
+.login-card input{padding:12px 14px;border:1px solid rgba(63,53,44,.3);border-radius:14px;background:#fff;font-size:16px}
+.error{min-height:20px;margin:0;color:#8A1F11;font-weight:500}
+
+.bar{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;padding:12px 24px;background:var(--blush);border-bottom:1px solid var(--line)}
+.logo{font-size:26px}
+.tabs{display:flex;gap:6px;flex:1}
+.tabs button{border:0;background:none;padding:8px 14px;border-radius:80px;cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--ink);color:var(--blush)}
+.pill-count{display:inline-block;min-width:20px;padding:0 6px;margin-left:4px;border-radius:80px;background:var(--bronze);color:#fff;font-size:12px;text-align:center}
+.bar-right{display:flex;gap:18px}
+.main{max-width:1280px;margin:0 auto;padding:24px}
+
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:24px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.stat b{display:block;font:400 34px/1 'Propilen','Inter Tight',Georgia,serif}
+.stat span{font-size:13px;color:#5E5248}
+
+.toolbar{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;margin-bottom:14px}
+.toolbar select{padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;margin-left:8px}
+.table-wrap{overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:16px}
+table{width:100%;border-collapse:collapse;min-width:900px}
+th,td{text-align:left;vertical-align:top;padding:12px 14px;border-bottom:1px solid var(--line)}
+th{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#5E5248;font-weight:500}
+tr:last-child td{border-bottom:0}
+td small{display:block;color:#5E5248}
+td a{color:inherit}
+.ref{font-weight:500;white-space:nowrap}
+select.status{padding:6px 10px;border:1px solid var(--line);border-radius:10px;background:#fff}
+select.status[data-s="new"]{border-color:var(--bronze);font-weight:500}
+.empty{padding:28px;text-align:center;color:#5E5248}
+.hint{color:#5E5248;margin:0 0 14px}
+.cards{display:grid;gap:12px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.card.handled{opacity:.6}
+.card h3{margin:0 0 2px;font-size:20px}
+.card .meta{font-size:13px;color:#5E5248;margin-bottom:8px}
+.card p{margin:0 0 10px;white-space:pre-wrap}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end}
+.row label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:#5E5248}
+.row input[type=text],.row input[type=number]{padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:#fff;min-width:140px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);margin:0;padding:10px 18px;border-radius:80px;background:var(--ink);color:var(--blush);opacity:0;pointer-events:none;transition:opacity .3s}
+.toast.show{opacity:1}
+@media (max-width:700px){.bar{padding:12px 16px}.main{padding:16px}}

@@ -1,0 +1,7 @@
+data
+node_modules
+test
+.git
+.claude
+.DS_Store
+README.md
