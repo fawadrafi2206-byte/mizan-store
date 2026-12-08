@@ -6,7 +6,7 @@
   const MZ = window.MZ;
   const CFG = window.MZ_CONFIG || {};
   const WA_MODE = CFG.orders === 'whatsapp';
-  const waUrl = (text) => `https://wa.me/${CFG.whatsapp || '97333001200'}?text=${encodeURIComponent(text)}`;
+  const waUrl = (text) => `https://wa.me/${CFG.whatsapp || '97337201010'}?text=${encodeURIComponent(text)}`;
   const el = (tag, props = {}, ...kids) => {
     const n = Object.assign(document.createElement(tag), props);
     kids.flat().forEach((k) => n.append(k));

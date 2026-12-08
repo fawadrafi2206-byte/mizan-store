@@ -1,5 +1,5 @@
 // Builds the free, static version of the site into dist/: no back end, orders and enquiries open WhatsApp.
-// Usage: node scripts/build-static.mjs        (WHATSAPP=97333001200 to change the number)
+// Usage: node scripts/build-static.mjs        (WHATSAPP=97337201010 to change the number)
 import { cpSync, rmSync, writeFileSync, mkdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -7,7 +7,7 @@ import { openDb, listProducts } from '../server/db.js';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const out = join(root, 'dist');
-const whatsapp = process.env.WHATSAPP || '97333001200';
+const whatsapp = process.env.WHATSAPP || '97337201010';
 
 rmSync(out, { recursive: true, force: true });
 cpSync(join(root, 'public'), out, { recursive: true });

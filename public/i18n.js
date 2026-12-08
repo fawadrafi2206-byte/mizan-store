@@ -64,7 +64,7 @@
 
     contact_eyebrow: 'Contact',
     contact_title: 'questions<br>before you commit? <em>ask us.</em>',
-    wa_btn: 'WhatsApp +973 3300 1200',
+    wa_btn: 'WhatsApp +973 3720 1010',
     e_name: 'Your name', e_phone: 'Phone', e_email: 'Email', e_msg: 'Message', e_send: 'Send message',
     meta_1: '© 2026 Mizan Pilates',
   };
@@ -122,8 +122,8 @@
     enq_wa: ['فتحنا واتساب برسالتك. اضغط إرسال هناك.', 'WhatsApp opened with your message. Press send there.'],
     enq_ok: ['شكراً لك. سنرد عليك في أقرب وقت.', 'Thank you. We will reply as soon as we can.'],
     no_price: [
-      'السعر غير متاح حالياً. تواصل معنا عبر واتساب على +973 3300 1200 للطلب.',
-      'The price is unavailable right now. Please WhatsApp us on +973 3300 1200 to order.',
+      'السعر غير متاح حالياً. تواصل معنا عبر واتساب على +973 3720 1010 للطلب.',
+      'The price is unavailable right now. Please WhatsApp us on +973 3720 1010 to order.',
     ],
     done_text: [
       'استلمنا طلبك {ref}: {product} ({total}). سنتواصل معك عبر واتساب أو الهاتف لتأكيد التوصيل والدفع.',

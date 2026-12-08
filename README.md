@@ -38,7 +38,7 @@ To add card / BenefitPay / Tap checkout later you need a merchant account; the p
 | `ADMIN_PASSWORD` | generated | Admin password |
 | `SESSION_SECRET` | generated | Signs admin session cookies |
 | `DB_FILE` | `data/mizan.db` | Where orders are stored — **keep this on a persistent disk when hosting** |
-| `WHATSAPP` | `97333001200` | Number for confirmation links (digits only, with country code) |
+| `WHATSAPP` | `97337201010` | Number for confirmation links (digits only, with country code) |
 | `TRUST_PROXY` | off | Set `1` behind a proxy / load balancer so rate limits see real visitor IPs |
 | `COOKIE_SECURE` | off | Set `1` when served over HTTPS |
 

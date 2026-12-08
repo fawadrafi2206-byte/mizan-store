@@ -1,6 +1,6 @@
 // Starts the Mizan store. Usage:  node server/server.js
 //   PORT=3100  HOST=127.0.0.1  ADMIN_PASSWORD=...  SESSION_SECRET=...  DB_FILE=data/mizan.db
-//   WHATSAPP=97333001200  TRUST_PROXY=1 (behind a proxy)  COOKIE_SECURE=1 (HTTPS)
+//   WHATSAPP=97337201010  TRUST_PROXY=1 (behind a proxy)  COOKIE_SECURE=1 (HTTPS)
 import { createServer } from 'node:http';
 import { existsSync, readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { randomBytes } from 'node:crypto';
@@ -38,7 +38,7 @@ const handler = createApp({
   publicDir: join(projectRoot, 'public'),
   adminPassword,
   sessionSecret,
-  whatsapp: process.env.WHATSAPP || '97333001200',
+  whatsapp: process.env.WHATSAPP || '97337201010',
   trustProxy: process.env.TRUST_PROXY === '1',
   secureCookie: process.env.COOKIE_SECURE === '1',
 });

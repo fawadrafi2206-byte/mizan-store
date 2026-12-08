@@ -56,7 +56,7 @@ const SECURITY_HEADERS = {
 
 export function createApp(config) {
   const { db, publicDir, adminPassword, sessionSecret } = config;
-  const whatsapp = config.whatsapp || '97333001200';
+  const whatsapp = config.whatsapp || '97337201010';
   const trustProxy = !!config.trustProxy;
   const secureCookie = !!config.secureCookie;
   const formLimit = config.formLimitPerHour ?? 8; // orders / enquiries per IP per hour

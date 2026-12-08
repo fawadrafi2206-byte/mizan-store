@@ -65,7 +65,7 @@ test('placing an order stores it and uses the server-side price', async () => {
   const j = await r.json();
   assert.match(j.ref, /^MZ-\d{6}-\d{4}$/);
   assert.equal(j.total, 935);
-  assert.match(j.whatsappUrl, /^https:\/\/wa\.me\/97333001200\?text=/);
+  assert.match(j.whatsappUrl, /^https:\/\/wa\.me\/97337201010\?text=/);
 });
 
 test('order validation rejects bad input', async () => {
