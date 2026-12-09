@@ -224,8 +224,8 @@ export function createApp(config) {
 
       const msg =
         b.lang === 'en'
-          ? `Hello Mizan, I'd like to confirm order ${ref}: ${product.name}, ${product.price_bhd} BHD. Name: ${name}.`
-          : `مرحباً ميزان، أودّ تأكيد الطلب ${ref}: ${PRODUCT_AR[product.id] || product.name}، ${product.price_bhd} د.ب. الاسم: ${name}.`;
+          ? `Hello Mizan, I'd like to confirm order ${ref}: ${product.name}, ${product.price_bhd} BHD (early bird pre-order, free Pilates ring included). Name: ${name}.`
+          : `مرحباً ميزان، أودّ تأكيد الطلب ${ref}: ${PRODUCT_AR[product.id] || product.name}، ${product.price_bhd} د.ب (عرض الحجز المبكر، حلقة بيلاتس مجانية). الاسم: ${name}.`;
       json(res, 201, {
         ok: true,
         ref,

@@ -306,3 +306,13 @@ html[dir=rtl] .strip-bar i{transform-origin:right}
   .js [data-reveal],.js [data-reveal="mark"]{opacity:1;transform:none}
   .js [data-reveal="img"]>img{transform:none}
 }
+
+/* early bird offer */
+.offer{margin:0 0 20px;padding:16px 18px;border:1px solid var(--peach);border-radius:14px;background:rgba(255,255,255,.04)}
+.offer[hidden]{display:none}
+.offer-badge{display:inline-block;padding:4px 12px;border-radius:999px;background:#8A1F11;color:#fff;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.offer-price{display:flex;align-items:baseline;gap:14px;margin:10px 0 4px;flex-wrap:wrap}
+.offer-price s{font-size:20px;opacity:.6;text-decoration-thickness:2px}
+.offer-price b{font-size:34px;font-weight:600;line-height:1.1}
+.offer-gift{margin:0 0 6px;font-weight:600}
+.offer-note{margin:0;opacity:.8}

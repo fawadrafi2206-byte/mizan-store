@@ -56,7 +56,7 @@ test('products come from the database', async () => {
   assert.equal(j.currency, 'BHD');
   assert.equal(j.products.length, 1);
   assert.equal(j.products[0].id, 'foldable');
-  assert.equal(j.products[0].price, 935);
+  assert.equal(j.products[0].price, 850);
 });
 
 test('placing an order stores it and uses the server-side price', async () => {
@@ -64,7 +64,7 @@ test('placing an order stores it and uses the server-side price', async () => {
   assert.equal(r.status, 201);
   const j = await r.json();
   assert.match(j.ref, /^MZ-\d{6}-\d{4}$/);
-  assert.equal(j.total, 935);
+  assert.equal(j.total, 850);
   assert.match(j.whatsappUrl, /^https:\/\/wa\.me\/97337201010\?text=/);
 });
 
@@ -125,7 +125,7 @@ test('admin can sign in, manage orders, enquiries and prices', async () => {
 
   const stats = await adminJson('/api/admin/stats');
   assert.equal(stats.body.byStatus.confirmed, 1);
-  assert.equal(stats.body.revenue, 935);
+  assert.equal(stats.body.revenue, 850);
 
   const enq = await adminJson('/api/admin/enquiries');
   assert.ok(enq.body.enquiries.length >= 1);
@@ -142,7 +142,7 @@ test('admin can sign in, manage orders, enquiries and prices', async () => {
   assert.equal(pub2.products.some((p) => p.id === 'foldable'), false);
   const blocked = await post('/api/orders', { ...validOrder, product_id: 'foldable' });
   assert.equal(blocked.status, 422);
-  await adminJson('/api/admin/products/foldable', { method: 'PATCH', body: JSON.stringify({ active: true, price: 935 }) });
+  await adminJson('/api/admin/products/foldable', { method: 'PATCH', body: JSON.stringify({ active: true, price: 850 }) });
 });
 
 test('csv export neutralises spreadsheet formulas', async () => {

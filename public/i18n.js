@@ -13,6 +13,9 @@
     hero_title:
       '<span class="line" style="--i:0"><span>Premium <em>foldable</em> pilates reformer</span></span><span class="line" style="--i:1"><span>for your home</span></span>',
     hero_btn: 'Shop the foldable reformer',
+    offer_badge: 'Early Bird Sale · Pre-Order',
+    offer_gift: 'Plus a FREE Pilates ring worth 25 BHD',
+    offer_note: 'Limited time pre-order offer, for the first 10 customers only.',
 
     who_eyebrow: '01 — Who is Mizan',
     who_title: 'Who is Mizan?',
@@ -111,7 +114,7 @@
     err_many: ['طلبات كثيرة. حاول لاحقاً.', 'Too many requests. Please try later.'],
     err_net: ['تعذّر الاتصال بالخادم. تحقق من اتصالك وحاول مرة أخرى.', 'We could not reach the server. Please check your connection and try again.'],
     err_enq_net: ['تعذّر الإرسال. حاول مرة أخرى أو راسلنا على واتساب.', 'We could not send that. Please try again, or WhatsApp us.'],
-    wa_order: ['مرحباً ميزان، أودّ طلب {product} ({total}).', 'Hello Mizan, I would like to order the {product} ({total}).'],
+    wa_order: ['مرحباً ميزان، أودّ طلب {product} ({total}) بعرض الحجز المبكر مع حلقة بيلاتس المجانية.', 'Hello Mizan, I would like to order the {product} ({total}) with the early bird offer and the FREE Pilates ring.'],
     wa_enq: ['مرحباً ميزان،', 'Hello Mizan,'],
     wa_name: ['الاسم', 'Name'], wa_phone: ['الجوال', 'Phone'], wa_email: ['البريد', 'Email'],
     wa_address: ['العنوان', 'Address'], wa_city: ['المدينة', 'City'], wa_pay: ['الدفع', 'Payment'], wa_notes: ['ملاحظات', 'Notes'],

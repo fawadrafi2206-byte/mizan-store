@@ -142,6 +142,9 @@
 
   function renderProduct() {
     $('#total').textContent = product ? MZ.money(product.price) : '—';
+    const offer = $('#offer');
+    offer.hidden = !(product && product.was);
+    if (!offer.hidden) { $('#wasPrice').textContent = MZ.money(product.was); $('#nowPrice').textContent = MZ.money(product.price); }
     $('#toCheckout').disabled = !product;
     if (product && !orderForm.hidden) $('#orderSummary').textContent = summaryText();
   }
