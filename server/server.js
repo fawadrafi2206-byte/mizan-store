@@ -1,5 +1,6 @@
 // Starts the Mizan store. Usage:  node server/server.js
 //   PORT=3100  HOST=127.0.0.1  ADMIN_PASSWORD=...  SESSION_SECRET=...  DB_FILE=data/mizan.db
+//   RESEND_API_KEY=...  NOTIFY_EMAIL=you@example.com (email alerts for enquiries)
 //   WHATSAPP=97337201010  TRUST_PROXY=1 (behind a proxy)  COOKIE_SECURE=1 (HTTPS)
 import { createServer } from 'node:http';
 import { existsSync, readFileSync, writeFileSync, mkdirSync } from 'node:fs';
@@ -8,6 +9,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { openDb } from './db.js';
 import { createApp } from './app.js';
+import { makeNotifier } from './notify.js';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const projectRoot = join(here, '..');
