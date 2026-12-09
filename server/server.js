@@ -39,6 +39,7 @@ const handler = createApp({
   adminPassword,
   sessionSecret,
   whatsapp: process.env.WHATSAPP || '97337201010',
+  notifyEnquiry: makeNotifier(),
   trustProxy: process.env.TRUST_PROXY === '1',
   secureCookie: process.env.COOKIE_SECURE === '1',
 });

@@ -251,6 +251,7 @@ export function createApp(config) {
       db.prepare('INSERT INTO enquiries (created_at, name, phone, email, message, ip) VALUES (?, ?, ?, ?, ?, ?)').run(
         new Date().toISOString(), name, phone, email, message, ip
       );
+      if (config.notifyEnquiry) config.notifyEnquiry({ name, phone, email, message }); // fire and forget
       json(res, 201, { ok: true });
     },
 
