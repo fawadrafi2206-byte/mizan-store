@@ -62,7 +62,7 @@ export function openDb(file) {
   db.prepare(
     `INSERT OR IGNORE INTO products (id, name, blurb, badge, price_bhd, includes, active, sort)
      VALUES ('foldable', 'Foldable Reformer', 'One foldable reformer, one colour', '', 850, ?, 1, 0)`
-  ).run(JSON.stringify(['FREE Pilates ring', 'FREE delivery', 'FREE setup', '2-year frame warranty', '14-day returns']));
+  ).run(JSON.stringify(['FREE Pilates ring', 'FREE delivery', 'FREE setup', '1-year springs warranty', '14-day returns']));
   // One-time: move an existing 935 BHD product onto the early bird price (admin can change it afterwards).
   db.prepare(`UPDATE products SET was_bhd = 935, price_bhd = 850 WHERE id = 'foldable' AND was_bhd = 0 AND price_bhd = 935`).run();
   db.prepare(`UPDATE products SET was_bhd = 935 WHERE id = 'foldable' AND was_bhd = 0 AND price_bhd = 850`).run();
